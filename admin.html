@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Sumber Hidayah Legalitas</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brandSpace: '#0b0f19',
+                        brandIndigo: '#6366f1',
+                        brandPurple: '#14b8a6',
+                        sukses: '#10b981',
+                        warning: '#f59e0b',
+                        error: '#f43f5e'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #0b0f19;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(20, 184, 166, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-input {
+            background: rgba(31, 41, 55, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #f3f4f6;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-input:focus {
+            background: rgba(31, 41, 55, 0.8);
+            border-color: #6366f1;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.25);
+            outline: none;
+        }
+
+        select.glass-input {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239ca3af'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.25rem;
+            padding-right: 2.5rem;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between font-sans text-slate-100 antialiased">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 space-y-3 pointer-events-none max-w-sm w-full"></div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-[#070a13]/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-sm w-full p-6 shadow-2xl transform transition-all scale-95 duration-200">
+            <div class="flex items-center gap-4 text-warning mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center text-xl">
+                    <i class="fas fa-question-circle text-amber-400 animate-pulse"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-white text-sm">Butuh Konfirmasi</h3>
+                    <p class="text-xs text-slate-400 mt-0.5">Konfirmasi tindakan admin</p>
+                </div>
+            </div>
+            <p id="confirm-modal-text" class="text-xs text-slate-300 leading-relaxed mb-6"></p>
+            <div class="flex justify-end gap-3">
+                <button type="button" id="confirm-cancel-btn" class="px-4 py-2 text-xs font-semibold text-slate-400 hover:text-white rounded-xl transition">Batalkan</button>
+                <button type="button" id="confirm-ok-btn" class="px-5 py-2 text-xs font-bold text-white bg-brandIndigo hover:bg-indigo-600 rounded-xl shadow-md transition">Verifikasi Lunas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIN GATE PASS (Layar Kunci di Awal) -->
+    <div id="login-gate" class="fixed inset-0 z-50 bg-[#070a13] flex flex-col items-center justify-center p-4">
+        <!-- Ambient gradients -->
+        <div class="absolute w-96 h-96 rounded-full bg-indigo-600/10 blur-3xl -top-20 -left-20 pointer-events-none"></div>
+        <div class="absolute w-96 h-96 rounded-full bg-teal-500/10 blur-3xl -bottom-20 -right-20 pointer-events-none"></div>
+
+        <div class="glass-card rounded-[32px] p-6 md:p-10 w-full max-w-md shadow-2xl space-y-6 z-10 transform transition duration-300">
+            <div class="text-center space-y-3.5">
+                <!-- Premium SVG Shield Check Logo -->
+                <div class="relative inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-br from-brandIndigo to-brandPurple shadow-xl shadow-indigo-500/20 text-white overflow-hidden mx-auto">
+                    <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 15L20 30V55C20 71 32 85 50 90C68 85 80 71 80 55V30L50 15Z" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+                        <path d="M35 50L45 60L65 40" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h2 class="text-xl font-extrabold text-white tracking-tight">Sistem Autentikasi HQ</h2>
+                <p class="text-xs text-slate-400 font-medium leading-relaxed">Masukkan kode otorisasi administrator untuk membuka konsol database Sumber Hidayah Legalitas.</p>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">Sandi Akses Kontrol</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                            <i class="fas fa-lock text-sm"></i>
+                        </span>
+                        <input type="password" id="gate-pass-input" placeholder="••••••••" class="w-full pl-11 pr-4 py-3.5 glass-input rounded-2xl text-sm font-mono tracking-widest text-center shadow-sm">
+                    </div>
+                </div>
+                <button type="button" id="gate-pass-btn" class="w-full py-3.5 bg-gradient-to-r from-brandIndigo to-indigo-600 hover:shadow-lg hover:shadow-indigo-500/20 text-white font-extrabold text-xs tracking-wider rounded-2xl transition uppercase">
+                    Buka Dashboard <i class="fas fa-shield-halved ml-1"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <div id="admin-dashboard" class="hidden flex-grow flex flex-col">
+        
+        <!-- Header -->
+        <header class="bg-[#0b0f19]/80 backdrop-blur-md border-b border-white/5 sticky top-0 z-40 shadow-md">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div class="flex items-center space-x-3.5">
+                    <div class="relative inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-brandPurple to-teal-500 shadow-md text-white overflow-hidden">
+                        <svg class="w-6 h-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 15L20 30V55C20 71 32 85 50 90C68 85 80 71 80 55V30L50 15Z" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+                            <path d="M35 50L45 60L65 40" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-sm font-extrabold tracking-wider uppercase leading-none">Console Panel HQ</h1>
+                        <p class="text-[10px] text-slate-400 font-semibold mt-1">Pintu Gerbang Validasi & Cetak Dokumen NIB</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-3">
+                    <span class="text-[11px] font-bold text-emerald-400 bg-slate-900 border border-white/5 rounded-full px-3.5 py-1.5 flex items-center gap-2 font-mono">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Live Link Connected
+                    </span>
+                    <button type="button" id="logout-btn" class="bg-error hover:bg-rose-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-2xl transition tracking-wider uppercase">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Body -->
+        <main class="max-w-7xl mx-auto px-6 py-8 flex-grow w-full space-y-6">
+            
+            <!-- KARTU STATISTIK INDIKATOR -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="glass-card p-6 rounded-3xl flex items-center justify-between card-glow transition duration-300">
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Total Pendaftar</p>
+                        <h3 id="stat-total" class="text-3xl font-extrabold text-white mt-2">0</h3>
+                    </div>
+                    <div class="text-brandIndigo bg-indigo-500/10 border border-indigo-500/20 p-4 rounded-2xl text-xl"><i class="fas fa-users"></i></div>
+                </div>
+                <div class="glass-card p-6 rounded-3xl flex items-center justify-between card-glow transition duration-300">
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Menunggu Verifikasi</p>
+                        <h3 id="stat-pending" class="text-3xl font-extrabold text-warning mt-2">0</h3>
+                    </div>
+                    <div class="text-warning bg-amber-500/10 border border-amber-500/20 p-4 rounded-2xl text-xl"><i class="fas fa-clock"></i></div>
+                </div>
+                <div class="glass-card p-6 rounded-3xl flex items-center justify-between card-glow transition duration-300">
+                    <div>
+                        <p class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Dikonfirmasi Lunas</p>
+                        <h3 id="stat-confirmed" class="text-3xl font-extrabold text-sukses mt-2">0</h3>
+                    </div>
+                    <div class="text-sukses bg-emerald-500/10 border border-emerald-500/20 p-4 rounded-2xl text-xl"><i class="fas fa-circle-check"></i></div>
+                </div>
+            </div>
+
+            <!-- FILTER, SEARCH BAR DAN REFRESH BUTTON -->
+            <div class="glass-card p-5 rounded-3xl flex flex-col md:flex-row gap-4 items-center justify-between">
+                <!-- Search -->
+                <div class="relative w-full md:max-w-md">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                        <i class="fas fa-search text-xs"></i>
+                    </span>
+                    <input type="text" id="search-input" placeholder="Cari nama, NIK, nomor invoice atau nama usaha..." class="w-full pl-10 pr-4 py-3 text-xs glass-input rounded-2xl">
+                </div>
+                <!-- Controls -->
+                <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+                    <select id="filter-status" class="w-full md:w-48 px-4 py-3 text-xs glass-input rounded-2xl font-bold">
+                        <option value="Semua">Semua Status</option>
+                        <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+                        <option value="Dikonfirmasi">Dikonfirmasi</option>
+                    </select>
+                    <button type="button" id="refresh-btn" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-3 rounded-2xl text-xs font-bold border border-white/5 flex items-center gap-2 transition duration-200">
+                        <i class="fas fa-sync-alt"></i> <span>Refresh</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- TABEL DATA -->
+            <div class="glass-card rounded-3xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead class="bg-slate-900/60 border-b border-white/5 text-slate-400 uppercase font-black tracking-wider text-[9px]">
+                            <tr>
+                                <th class="p-4 pl-6">Invoice ID</th>
+                                <th class="p-4">Tanggal Registrasi</th>
+                                <th class="p-4">Detail Pemohon</th>
+                                <th class="p-4">Nama Usaha</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4 pr-6 text-center">Aksi Operasi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body" class="divide-y divide-white/5 text-slate-300 font-semibold">
+                            <tr>
+                                <td colspan="6" class="p-12 text-center text-slate-400">
+                                    <i class="fas fa-spinner animate-spin text-2xl mr-2 text-brandIndigo"></i> Mengambil data dari Google Sheets backend...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL DETAIL LENGKAP -->
+    <div id="admin-detail-modal" class="hidden fixed inset-0 z-50 bg-[#070a13]/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-lg w-full max-h-[80vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="bg-slate-900/60 border-b border-white/5 px-6 py-4 flex justify-between items-center">
+                <h3 class="font-black text-white text-sm flex items-center gap-2">
+                    <i class="fas fa-file-invoice text-brandIndigo"></i> Manifes Lengkap Pendaftar
+                </h3>
+                <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-white transition"><i class="fas fa-times text-sm"></i></button>
+            </div>
+            <div id="admin-modal-body" class="p-6 overflow-y-auto space-y-3 text-xs divide-y divide-white/5 text-slate-300">
+                <!-- Dynamic Items -->
+            </div>
+            <div class="bg-slate-950/40 px-6 py-4 border-t border-white/5 flex justify-end">
+                <button type="button" onclick="closeAdminModal()" class="px-5 py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-2xl transition text-xs border border-white/5">
+                    Tutup Lembar Detail
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b0f19]/80 border-t border-white/5 py-6">
+        <div class="max-w-7xl mx-auto px-6 text-center text-xs text-slate-500 font-semibold">
+            &copy; 2026 HQ Console. Sumber Hidayah Legalitas. Internal Access Only.
+        </div>
+    </footer>
+
+    <!-- SCRIPT JAVASCRIPT ADMIN -->
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsIYUxEiKVvRJCX0BRneGs52GXJIdEF11R9xK4L9Y6XPv4ztIRzG8_Wal2L-PpoOWR/exec";
+
+        let localRegistrantData = [];
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-2xl text-white shadow-xl flex items-center justify-between gap-3 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto ${
+                type === 'error' ? 'bg-error' : type === 'warning' ? 'bg-warning' : 'bg-sukses'
+            }`;
+            
+            const icon = type === 'error' ? 'fa-circle-xmark' : type === 'warning' ? 'fa-triangle-exclamation' : 'fa-circle-check';
+            
+            toast.innerHTML = `
+                <div class="flex items-center gap-2.5 text-xs font-bold">
+                    <i class="fas ${icon} text-base"></i>
+                    <span>${message}</span>
+                </div>
+                <button class="text-white/80 hover:text-white transition"><i class="fas fa-times text-xs"></i></button>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+            
+            toast.querySelector('button').addEventListener('click', () => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            });
+            
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.classList.add('opacity-0', 'translate-y-2');
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 4000);
+        }
+
+        function showConfirm(message, onConfirm) {
+            const modal = document.getElementById('confirm-modal');
+            const textEl = document.getElementById('confirm-modal-text');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+            const okBtn = document.getElementById('confirm-ok-btn');
+            
+            textEl.textContent = message;
+            modal.classList.remove('hidden');
+            
+            const handleCancel = () => {
+                modal.classList.add('hidden');
+                cleanup();
+            };
+            
+            const handleOk = () => {
+                modal.classList.add('hidden');
+                cleanup();
+                onConfirm();
+            };
+            
+            const cleanup = () => {
+                cancelBtn.removeEventListener('click', handleCancel);
+                okBtn.removeEventListener('click', handleOk);
+            };
+            
+            cancelBtn.addEventListener('click', handleCancel);
+            okBtn.addEventListener('click', handleOk);
+        }
+
+        const gatePassInput = document.getElementById('gate-pass-input');
+        const gatePassBtn = document.getElementById('gate-pass-btn');
+        const loginGate = document.getElementById('login-gate');
+        const dashboard = document.getElementById('admin-dashboard');
+
+        gatePassBtn.addEventListener('click', handleLogin);
+        gatePassInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleLogin();
+        });
+
+        function handleLogin() {
+            if (gatePassInput.value === "admin123") {
+                loginGate.classList.add('hidden');
+                dashboard.classList.remove('hidden');
+                fetchSpreadsheetData();
+                showToast('Koneksi aman ke database berhasil terhubung!', 'success');
+            } else {
+                showToast('Kata sandi akses salah. Silakan coba lagi.', 'error');
+                gatePassInput.value = "";
+            }
+        }
+
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            gatePassInput.value = "";
+            loginGate.classList.remove('hidden');
+            dashboard.classList.add('hidden');
+            showToast('Anda berhasil keluar dari konsol admin.', 'info');
+        });
+
+        async function fetchSpreadsheetData() {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="6" class="p-12 text-center text-slate-400">
+                        <i class="fas fa-sync animate-spin text-2xl mr-2 text-brandIndigo"></i> Sinkronisasi database spreadsheet...
+                    </td>
+                </tr>
+            `;
+
+            try {
+                const response = await fetch(`${SCRIPT_URL}?action=getData`);
+                const resJSON = await response.json();
+
+                if (resJSON.status === "success") {
+                    localRegistrantData = resJSON.data;
+                    renderTable(localRegistrantData);
+                    calculateStats(localRegistrantData);
+                } else {
+                    tbody.innerHTML = `<tr><td colspan="6" class="p-12 text-center text-error font-bold">Terjadi kesalahan: ${resJSON.message}</td></tr>`;
+                }
+            } catch (error) {
+                console.error(error);
+                tbody.innerHTML = `<tr><td colspan="6" class="p-12 text-center text-error font-bold"><i class="fas fa-exclamation-triangle"></i> Gagal menghubungkan ke Apps Script Web App.</td></tr>`;
+            }
+        }
+
+        function renderTable(data) {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = '';
+
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-12 text-center text-slate-400">Belum ada data pendaftar dalam database.</td></tr>`;
+                return;
+            }
+
+            data.forEach(item => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-white/5 border-b border-white/5 transition duration-150";
+
+                const dateFormated = item.tanggal_registrasi ? new Date(item.tanggal_registrasi).toLocaleString('id-ID', {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute:'2-digit'}) : '-';
+
+                let statusBadge = "";
+                let actionBtn = "";
+
+                if (item.status_pembayaran === "Dikonfirmasi") {
+                    statusBadge = `<span class="bg-emerald-500/10 text-sukses px-3 py-1.5 rounded-full text-[10px] font-black border border-emerald-500/20 flex items-center gap-1 w-max"><i class="fas fa-check-circle"></i> Dikonfirmasi</span>`;
+                    actionBtn = `<span class="text-sukses font-extrabold text-[11px] flex items-center justify-center gap-1"><i class="fas fa-check-double"></i> Verified</span>`;
+                } else {
+                    statusBadge = `<span class="bg-amber-500/10 text-warning px-3 py-1.5 rounded-full text-[10px] font-black border border-amber-500/20 flex items-center gap-1 w-max animate-pulse"><i class="fas fa-clock"></i> Menunggu</span>`;
+                    actionBtn = `
+                        <button onclick="confirmPayment('${item.invoice_id}', '${item.whatsapp}', '${item.nama_pemohon || item.nama}')" class="bg-brandIndigo hover:bg-indigo-600 text-white font-extrabold text-[11px] px-3.5 py-2.5 rounded-2xl shadow-md transition flex items-center gap-1.5 w-full justify-center tracking-wider uppercase">
+                            <i class="fas fa-check-double"></i> Konfirmasi
+                        </button>
+                    `;
+                }
+
+                const applicantName = item.nama_pemohon || item.nama || "-";
+
+                tr.innerHTML = `
+                    <td class="p-4 pl-6 font-mono font-black text-white tracking-wide">${item.invoice_id}</td>
+                    <td class="p-4 text-slate-400 font-medium">${dateFormated}</td>
+                    <td class="p-4">
+                        <div class="font-black text-white text-xs">${applicantName}</div>
+                        <div class="text-[10px] text-slate-400 font-mono mt-1 font-semibold">${item.nik}</div>
+                    </td>
+                    <td class="p-4 text-slate-300 font-bold">${item.nama_usaha}</td>
+                    <td class="p-4">${statusBadge}</td>
+                    <td class="p-4 pr-6 text-center flex items-center gap-2.5 justify-center whitespace-nowrap">
+                        <button onclick="viewDetail('${item.invoice_id}')" class="bg-slate-800 hover:bg-slate-700 text-white border border-white/5 font-bold px-3.5 py-2.5 rounded-2xl transition flex items-center gap-1.5">
+                            <i class="fas fa-info-circle text-indigo-400"></i> Detail
+                        </button>
+                        <div class="w-32">${actionBtn}</div>
+                    </td>
+                `;
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function calculateStats(data) {
+            document.getElementById('stat-total').innerText = data.length;
+            document.getElementById('stat-pending').innerText = data.filter(item => item.status_pembayaran !== "Dikonfirmasi").length;
+            document.getElementById('stat-confirmed').innerText = data.filter(item => item.status_pembayaran === "Dikonfirmasi").length;
+        }
+
+        const searchInput = document.getElementById('search-input');
+        const filterStatus = document.getElementById('filter-status');
+
+        function triggerFilter() {
+            const query = searchInput.value.toLowerCase().trim();
+            const selectedStatus = filterStatus.value;
+
+            const filtered = localRegistrantData.filter(item => {
+                const applicantName = (item.nama_pemohon || item.nama || "").toLowerCase();
+                const businessName = (item.nama_usaha || "").toLowerCase();
+                const invoice = (item.invoice_id || "").toLowerCase();
+                const nik = (item.nik || "");
+
+                const searchMatch = applicantName.includes(query) ||
+                                    invoice.includes(query) ||
+                                    nik.includes(query) ||
+                                    businessName.includes(query);
+
+                const statusMatch = (selectedStatus === "Semua") || (item.status_pembayaran === selectedStatus);
+
+                return searchMatch && statusMatch;
+            });
+
+            renderTable(filtered);
+        }
+
+        searchInput.addEventListener('input', triggerFilter);
+        filterStatus.addEventListener('change', triggerFilter);
+        document.getElementById('refresh-btn').addEventListener('click', fetchSpreadsheetData);
+
+        const adminModal = document.getElementById('admin-detail-modal');
+        const adminModalBody = document.getElementById('admin-modal-body');
+
+        function viewDetail(invoiceId) {
+            const rowData = localRegistrantData.find(item => item.invoice_id === invoiceId);
+            if (!rowData) return;
+
+            let detailsHTML = '';
+            for (let [key, val] of Object.entries(rowData)) {
+                let formattedKey = key.toUpperCase().replace(/_/g, ' ');
+                let displayVal = val;
+                
+                if (key === "modal_usaha" && val) {
+                    displayVal = "Rp " + parseInt(val).toLocaleString('id-ID');
+                } else if (key === "tanggal_registrasi" && val) {
+                    displayVal = new Date(val).toLocaleString('id-ID');
+                }
+
+                detailsHTML += `
+                    <div class="py-3 flex justify-between gap-4 first:pt-0">
+                        <span class="font-extrabold text-slate-400 uppercase tracking-widest text-[9px]">${formattedKey}</span>
+                        <span class="text-white text-right font-black max-w-xs break-words">${displayVal || '-'}</span>
+                    </div>
+                `;
+            }
+
+            adminModalBody.innerHTML = detailsHTML;
+            adminModal.classList.remove('hidden');
+        }
+
+        function closeAdminModal() {
+            adminModal.classList.add('hidden');
+        }
+
+        async function confirmPayment(invoiceId, rawWa, clientName) {
+            showConfirm(`Apakah Anda yakin ingin memverifikasi pelunasan invoice ${invoiceId}? Status di Google Sheets akan diperbarui secara otomatis.`, async () => {
+                try {
+                    const response = await fetch(`${SCRIPT_URL}?action=confirmPayment&invoice_id=${invoiceId}`);
+                    const result = await response.json();
+
+                    if (result.status === "success") {
+                        showToast(`Invoice ${invoiceId} sukses dikonfirmasi Lunas!`, 'success');
+                        
+                        let cleanPhone = rawWa.replace(/\D/g, '');
+                        if (cleanPhone.startsWith('0')) {
+                            cleanPhone = '62' + cleanPhone.slice(1);
+                        }
+
+                        const waMessageText = `Yth. Ibu/Bapak *${clientName}*,\n\nKami informasikan bahwa pembayaran pendaftaran NIB dengan Nomor Tagihan *${invoiceId}* telah berhasil dikonfirmasi secara *LUNAS* oleh Sistem Keuangan Sumber Hidayah Legalitas.\n\nBerkas Anda telah diteruskan ke tim legalitas kami untuk proses cetak dokumen resmi di portal OSS Republik Indonesia.\n\nDokumen resmi NIB berformat PDF akan segera kami serahkan secara langsung melalui WhatsApp ini setelah selesai diproses.\n\nTerima kasih atas kerja samanya. Salam sukses bagi usaha Anda!`;
+
+                        window.open(`https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(waMessageText)}`, '_blank');
+                        fetchSpreadsheetData();
+                    } else {
+                        showToast(`Gagal mengonfirmasi status: ${result.message}`, 'error');
+                    }
+                } catch (error) {
+                    console.error(error);
+                    showToast("Kesalahan jaringan saat memperbarui database.", "error");
+                }
+            });
+        }
+    </script>
+</body>
+</html>

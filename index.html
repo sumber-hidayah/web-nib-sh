@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran NIB UMKM - Sumber Hidayah Legalitas</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brandSpace: '#0B132B',
+                        brandIndigo: '#6366f1',
+                        brandPurple: '#14b8a6',
+                        sukses: '#10b981',
+                        warning: '#f59e0b',
+                        error: '#f43f5e'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Desain latar belakang modern dengan Mesh Gradient */
+        body {
+            background-color: #0b0f19;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(20, 184, 166, 0.1) 0px, transparent 50%),
+                radial-gradient(at 50% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        /* Efek Frosted Glassmorphism Premium */
+        .glass-card {
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-input {
+            background: rgba(31, 41, 55, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #f3f4f6;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-input:focus {
+            background: rgba(31, 41, 55, 0.8);
+            border-color: #6366f1;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.25);
+            outline: none;
+        }
+
+        /* Hilangkan panah default select */
+        select.glass-input {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239ca3af'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.25rem;
+            padding-right: 2.5rem;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between font-sans text-gray-100 antialiased">
+
+    <!-- Ambient Glowing Orbs -->
+    <div class="absolute top-20 left-10 w-72 h-72 rounded-full bg-indigo-600/10 blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-20 right-10 w-96 h-96 rounded-full bg-teal-500/8px blur-[150px] pointer-events-none"></div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 space-y-3 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- Header -->
+    <header class="bg-[#0b0f19]/80 backdrop-blur-md border-b border-white/5 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3.5">
+                <!-- Premium SVG Shield Check Logo -->
+                <div class="relative inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-brandIndigo to-brandPurple shadow-lg shadow-indigo-500/20 text-white overflow-hidden">
+                    <svg class="w-7 h-7" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 15L20 30V55C20 71 32 85 50 90C68 85 80 71 80 55V30L50 15Z" stroke="white" stroke-width="8" stroke-linejoin="round"/>
+                        <path d="M35 50L45 60L65 40" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-base font-extrabold tracking-tight text-white leading-tight">Sumber Hidayah Legalitas</h1>
+                    <p class="text-[11px] text-gray-400 font-medium tracking-wide">Layanan Cepat & Modern Pengurusan NIB UMKM</p>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center space-x-2 text-[11px] text-indigo-200 bg-indigo-500/10 border border-indigo-500/20 px-3.5 py-2 rounded-full font-semibold">
+                <i class="fas fa-shield-alt text-brandPurple animate-pulse"></i>
+                <span>Enkripsi SSL & Perlindungan Data Klien Aman</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-6 py-10 flex-grow w-full relative z-10">
+        
+        <!-- STEPPER PROGRESS BAR -->
+        <div id="stepper" class="mb-10 max-w-2xl mx-auto">
+            <div class="flex items-center justify-between relative">
+                <!-- Line background -->
+                <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[3px] bg-slate-800 -z-10 rounded-full"></div>
+                <div id="stepper-line" class="absolute left-0 top-1/2 -translate-y-1/2 h-[3px] bg-gradient-to-r from-brandIndigo to-brandPurple transition-all duration-300 -z-10 rounded-full" style="width: 0%;"></div>
+                
+                <!-- Step 1 -->
+                <div class="flex flex-col items-center">
+                    <div id="step-dot-1" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brandIndigo to-indigo-700 text-white flex items-center justify-center font-bold shadow-lg shadow-indigo-500/20 border border-white/10 transition-all duration-300">
+                        1
+                    </div>
+                    <span id="step-txt-1" class="text-[11px] font-bold text-brandIndigo mt-2.5 tracking-wide">Data Pribadi</span>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex flex-col items-center">
+                    <div id="step-dot-2" class="w-11 h-11 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center font-bold border border-white/5 transition-all duration-300">
+                        2
+                    </div>
+                    <span id="step-txt-2" class="text-[11px] font-semibold text-slate-500 mt-2.5 tracking-wide">Alamat KTP</span>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex flex-col items-center">
+                    <div id="step-dot-3" class="w-11 h-11 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center font-bold border border-white/5 transition-all duration-300">
+                        3
+                    </div>
+                    <span id="step-txt-3" class="text-[11px] font-semibold text-slate-500 mt-2.5 tracking-wide">Data Usaha</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FORM CARD -->
+        <div id="form-card" class="glass-card rounded-3xl shadow-2xl overflow-hidden transition-all duration-300">
+            <form id="nib-form" class="p-6 md:p-10 space-y-8" onsubmit="event.preventDefault();">
+                
+                <!-- STEP 1: DATA PRIBADI -->
+                <div id="step-section-1" class="space-y-6">
+                    <div class="border-b border-white/5 pb-4">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fas fa-user-tie text-brandIndigo"></i> Informasi Identitas Pemilik
+                        </h2>
+                        <p class="text-xs text-gray-400 mt-1">Lengkapi data pribadi pemohon sesuai dengan KTP elektronik yang valid.</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">NIK (16 Digit) *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                                    <i class="fas fa-id-card text-sm"></i>
+                                </span>
+                                <input type="text" id="nik" name="nik" placeholder="3171 01XX XXXX XXXX" maxlength="19" required class="w-full pl-11 pr-4 py-3 glass-input rounded-2xl text-sm font-mono">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Nama Lengkap Sesuai KTP *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                                    <i class="fas fa-user text-sm"></i>
+                                </span>
+                                <input type="text" id="nama" name="nama" placeholder="Contoh: BUDI UTOMO" required class="w-full pl-11 pr-4 py-3 glass-input rounded-2xl text-sm uppercase">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Tempat Lahir *</label>
+                            <input type="text" id="tempat_lahir" name="tempat_lahir" placeholder="Contoh: Jakarta" required class="w-full px-4 py-3 glass-input rounded-2xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Tanggal Lahir (Min. 17 Tahun) *</label>
+                            <input type="date" id="tgl_lahir" name="tgl_lahir" required class="w-full px-4 py-3 glass-input rounded-2xl text-sm text-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Jenis Kelamin *</label>
+                            <select id="jenis_kelamin" name="jenis_kelamin" required class="w-full px-4 py-3 glass-input rounded-2xl text-sm">
+                                <option value="">-- Pilih Jenis Kelamin --</option>
+                                <option value="Laki-Laki">Laki-Laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Status Perkawinan *</label>
+                            <select id="status_kawin" name="status_kawin" required class="w-full px-4 py-3 glass-input rounded-2xl text-sm">
+                                <option value="">-- Pilih Status --</option>
+                                <option value="Belum Kawin">Belum Kawin</option>
+                                <option value="Kawin">Kawin</option>
+                                <option value="Cerai Hidup">Cerai Hidup</option>
+                                <option value="Cerai Mati">Cerai Mati</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">No. WhatsApp Aktif (Min. 10 Digit) *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-emerald-400">
+                                    <i class="fab fa-whatsapp text-base"></i>
+                                </span>
+                                <input type="tel" id="whatsapp" name="whatsapp" placeholder="08XXXXXXXXXX" required class="w-full pl-11 pr-4 py-3 glass-input rounded-2xl text-sm font-mono">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Email Aktif *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                                    <i class="fas fa-envelope text-sm"></i>
+                                </span>
+                                <input type="email" id="email" name="email" placeholder="contoh@domain.com" required class="w-full pl-11 pr-4 py-3 glass-input rounded-2xl text-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: ALAMAT KTP -->
+                <div id="step-section-2" class="hidden space-y-6">
+                    <div class="border-b border-white/5 pb-4">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fas fa-map-marked-alt text-brandIndigo"></i> Domisili Sesuai KTP
+                        </h2>
+                        <p class="text-xs text-gray-400 mt-1">Sesuaikan alamat di bawah ini sama persis dengan yang tertera di dokumen KTP.</p>
+                        <div id="api-status-banner" class="hidden mt-3 p-3.5 bg-amber-500/10 border border-amber-500/20 rounded-2xl text-[11px] text-amber-300 flex items-center gap-2.5">
+                            <i class="fas fa-info-circle text-amber-400"></i>
+                            <span>Layanan integrasi otomatisasi wilayah sedang offline. Mode input alamat manual diaktifkan secara otomatis agar proses pendaftaran tetap berjalan lancar.</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="alamat-grid-container">
+                        <!-- Kolom Provinsi -->
+                        <div id="container-provinsi">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Provinsi *</label>
+                            <select id="provinsi" name="provinsi" required class="w-full px-4 py-3 glass-input rounded-2xl text-sm">
+                                <option value="">-- Memuat Provinsi... --</option>
+                            </select>
+                        </div>
+                        <!-- Kolom Kota -->
+                        <div id="container-kota">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Kota / Kabupaten *</label>
+                            <select id="kota" name="kota" required disabled class="w-full px-4 py-3 glass-input rounded-2xl text-sm disabled:opacity-40">
+                                <option value="">-- Pilih Provinsi Terlebih Dahulu --</option>
+                            </select>
+                        </div>
+                        <!-- Kolom Kecamatan -->
+                        <div id="container-kecamatan">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Kecamatan *</label>
+                            <select id="kecamatan" name="kecamatan" required disabled class="w-full px-4 py-3 glass-input rounded-2xl text-sm disabled:opacity-40">
+                                <option value="">-- Pilih Kota Terlebih Dahulu --</option>
+                            </select>
+                        </div>
+                        <!-- Kolom Kelurahan -->
+                        <div id="container-kelurahan">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Kelurahan / Desa *</label>
+                            <select id="kelurahan" name="kelurahan" required disabled class="w-full px-4 py-3 glass-input rounded-2xl text-sm disabled:opacity-40">
+                                <option value="">-- Pilih Kecamatan Terlebih Dahulu --</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">RT / RW *</label>
+                                <input type="text" id="rtrw" name="rtrw" placeholder="002/011" required class="w-full px-4 py-3 glass-input rounded-2xl text-sm font-mono text-center">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Kode Pos *</label>
+                                <input type="text" id="kodepos" name="kodepos" placeholder="12345" required maxlength="5" class="w-full px-4 py-3 glass-input rounded-2xl text-sm font-mono text-center">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Detail Alamat Jalan / No Rumah *</label>
+                            <input type="text" id="alamat_detail" name="alamat_detail" placeholder="Contoh: Jl. Merpati No.12, Blok C" required class="w-full px-4 py-3 glass-input rounded-2xl text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: DATA USAHA -->
+                <div id="step-section-3" class="hidden space-y-6">
+                    <div class="border-b border-white/5 pb-4">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fas fa-store text-brandIndigo"></i> Informasi Profil Usaha
+                        </h2>
+                        <p class="text-xs text-gray-400 mt-1">Isi rincian unit usaha Anda untuk didaftarkan di sistem legalitas.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Nama Usaha / Toko *</label>
+                            <input type="text" id="nama_usaha" name="nama_usaha" placeholder="Contoh: Warung Berkah Abadi" required class="w-full px-4 py-3 glass-input rounded-2xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Bentuk Badan Usaha *</label>
+                            <select id="bentuk_usaha" name="bentuk_usaha" required class="w-full px-4 py-3 glass-input rounded-2xl text-sm">
+                                <option value="">-- Pilih Bentuk --</option>
+                                <option value="Perseorangan">Perseorangan</option>
+                                <option value="Kelompok Usaha">Kelompok Usaha</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Status Tempat Usaha *</label>
+                            <select id="status_tempat" name="status_tempat" required class="w-full px-4 py-3 glass-input rounded-2xl text-sm">
+                                <option value="">-- Pilih Status --</option>
+                                <option value="Milik Sendiri">Milik Sendiri</option>
+                                <option value="Sewa / Kontrak">Sewa / Kontrak</option>
+                                <option value="Milik Keluarga / Numpang">Milik Keluarga / Numpang</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Skala Kegiatan Usaha *</label>
+                            <select id="skala_usaha" name="skala_usaha" required class="w-full px-4 py-3 glass-input rounded-2xl text-sm">
+                                <option value="">-- Pilih Skala --</option>
+                                <option value="Mikro (Modal < 1 Milyar)">Mikro (Modal < 1 Milyar)</option>
+                                <option value="Kecil (Modal 1 - 5 Milyar)">Kecil (Modal 1 - 5 Milyar)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Estimasi Modal Usaha (Rupiah) *</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400 text-xs font-bold">
+                                    Rp
+                                </span>
+                                <input type="number" id="modal_usaha" name="modal_usaha" placeholder="15000000" required class="w-full pl-11 pr-4 py-3 glass-input rounded-2xl text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Bidang Usaha (KBLI) *</label>
+                            <input type="text" id="bidang_usaha" name="bidang_usaha" placeholder="Contoh: Perdagangan Sembako, Kuliner Bakso" required class="w-full px-4 py-3 glass-input rounded-2xl text-sm">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">Deskripsi Kegiatan Usaha (Min. 20 Karakter) *</label>
+                            <textarea id="deskripsi_usaha" name="deskripsi_usaha" rows="3" required class="w-full px-4 py-3 glass-input rounded-2xl text-sm" placeholder="Tuliskan aktivitas detail operasional usaha Anda..."></textarea>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="flex items-center space-x-3.5 cursor-pointer bg-slate-900/40 p-4 rounded-2xl border border-white/5 hover:bg-slate-900/60 transition duration-300">
+                                <input type="checkbox" id="alamat_sama" name="alamat_sama" value="Sama" checked class="w-4 h-4 text-brandIndigo focus:ring-brandIndigo border-white/10 rounded bg-slate-800">
+                                <span class="text-xs text-gray-300 select-none font-medium">
+                                    Alamat operasional tempat pelaksanaan usaha sama persis dengan Alamat KTP Pemilik.
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACTION FOOTER BUTTONS -->
+                <div class="flex items-center justify-between pt-6 border-t border-white/5">
+                    <button type="button" id="prev-btn" class="hidden px-5 py-3 border border-white/10 hover:bg-white/5 text-slate-300 text-xs font-bold rounded-2xl transition flex items-center gap-2">
+                        <i class="fas fa-chevron-left text-[10px]"></i> Kembali
+                    </button>
+                    <div class="ml-auto">
+                        <button type="button" id="next-btn" class="px-6 py-3 bg-gradient-to-r from-brandIndigo to-indigo-600 hover:shadow-lg hover:shadow-indigo-500/20 text-white text-xs font-extrabold rounded-2xl transition flex items-center gap-2 tracking-wide">
+                            Selanjutnya <i class="fas fa-chevron-right text-[10px]"></i>
+                        </button>
+                        <button type="button" id="review-btn" class="hidden px-6 py-3 bg-gradient-to-r from-brandPurple to-teal-600 hover:shadow-lg hover:shadow-teal-500/20 text-white text-xs font-extrabold rounded-2xl transition flex items-center gap-2 tracking-wide">
+                            <i class="fas fa-file-invoice text-xs"></i> Tinjau & Review Berkas
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- DYNAMIC INVOICE VIEW -->
+        <div id="invoice-view" class="hidden max-w-xl mx-auto glass-card rounded-3xl shadow-2xl overflow-hidden transition-all duration-300">
+            <!-- Invoice Header -->
+            <div class="bg-gradient-to-r from-slate-950 to-slate-900 text-white p-6 md:p-8 relative border-b border-white/5">
+                <div class="absolute top-6 right-6 bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[9px] font-black px-3 py-1.5 rounded-full uppercase tracking-wider">
+                    Menunggu Pembayaran
+                </div>
+                <div class="flex items-center gap-3.5 mb-6">
+                    <div class="bg-indigo-600/20 p-3 rounded-2xl border border-indigo-500/30">
+                        <i class="fas fa-receipt text-xl text-indigo-400"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg font-extrabold tracking-tight">Tagihan Pengurusan NIB</h2>
+                        <p class="text-[10px] text-gray-400 mt-0.5">Sumber Hidayah Legalitas Service</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 text-xs">
+                    <div>
+                        <span class="text-slate-400 block text-[9px] font-extrabold tracking-wider uppercase mb-1">Nomor Tagihan (Invoice):</span>
+                        <span id="inv-no" class="font-mono font-bold text-white tracking-wide">SH-NIB-XXXXXXXX</span>
+                    </div>
+                    <div>
+                        <span class="text-slate-400 block text-[9px] font-extrabold tracking-wider uppercase mb-1">Tanggal Terbit:</span>
+                        <span id="inv-date" class="font-bold text-white">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-8 space-y-6">
+                <!-- Countdown -->
+                <div class="bg-amber-500/10 border border-amber-500/20 text-amber-300 rounded-2xl p-4 flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-amber-500/20 text-amber-400 p-2.5 rounded-xl animate-pulse">
+                            <i class="fas fa-hourglass-half text-base"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold">Batas Waktu Pembayaran</p>
+                            <p class="text-[9px] text-amber-400 mt-0.5">Selesaikan sebelum masa kedaluwarsa.</p>
+                        </div>
+                    </div>
+                    <div id="countdown-timer" class="text-xs font-mono font-black tracking-wider bg-slate-900 border border-amber-500/30 px-3.5 py-1.5 rounded-xl text-amber-300">
+                        24:00:00
+                    </div>
+                </div>
+
+                <!-- Rincian Biaya -->
+                <div>
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-3">Rincian Pembayaran</h3>
+                    <div class="border border-white/5 rounded-2xl p-5 bg-slate-900/40 space-y-3">
+                        <div class="flex justify-between items-center text-xs text-gray-400">
+                            <span>Jasa Pengurusan NIB Terintegrasi</span>
+                            <span class="line-through">Rp 200.000</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs border-b border-white/5 pb-3 text-gray-400">
+                            <span class="font-medium">Potongan Promo Diskon</span>
+                            <span class="bg-rose-500/10 text-rose-400 text-[10px] font-black px-2 py-0.5 rounded-full border border-rose-500/20">-50%</span>
+                        </div>
+                        <div class="flex justify-between items-center pt-2">
+                            <span class="text-xs font-bold text-gray-200">Total Biaya Layanan:</span>
+                            <span class="text-lg font-black text-brandIndigo">Rp 100.000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pembayaran Tabbed Method -->
+                <div>
+                    <h3 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-3">Pilih Metode Pembayaran</h3>
+                    <div class="flex border-b border-white/5 mb-4 text-xs font-bold">
+                        <button id="tab-btn-qris" class="flex-1 py-3 text-center border-b-2 border-brandIndigo text-brandIndigo focus:outline-none transition-all duration-200">
+                            <i class="fas fa-qrcode mr-1"></i> QRIS Pembayaran
+                        </button>
+                        <button id="tab-btn-transfer" class="flex-1 py-3 text-center border-b-2 border-transparent text-slate-500 focus:outline-none transition-all duration-200">
+                            <i class="fas fa-university mr-1"></i> Transfer Manual
+                        </button>
+                    </div>
+
+                    <!-- QRIS Content -->
+                    <div id="tab-content-qris" class="flex flex-col items-center justify-center p-6 border border-slate-200 rounded-2xl bg-slate-900/40 backdrop-blur shadow-inner">
+                        <div class="w-48 h-48 bg-white p-3 flex items-center justify-center rounded-2xl relative overflow-hidden mb-4 shadow-lg border border-white/10">
+                            <!-- GANTI URL DI BAWAH INI DENGAN LINK FOTO QRIS ANDA -->
+                            <img 
+                                id="qris-image" 
+                                src="https://i.postimg.cc/vBpvZDd0/qr.jpg"
+                                alt="QRIS Sumber Hidayah Legalitas" 
+                                class="w-full h-full object-contain"
+                                onerror="this.style.display='none'; document.getElementById('qris-error').classList.remove('hidden');"
+                            />
+                            
+                            <!-- Tampilan Cadangan jika Link QRIS Anda Bermasalah -->
+                            <div id="qris-error" class="hidden absolute inset-0 bg-slate-900 flex flex-col items-center justify-center p-4 text-center">
+                                <i class="fas fa-exclamation-triangle text-rose-500 text-2xl mb-2 animate-bounce"></i>
+                                <span class="font-bold text-xs text-white">QRIS Gagal Dimuat</span>
+                                <span class="text-[9px] text-slate-400 mt-1">Silakan hubungi admin via WhatsApp untuk mendapatkan kode QR</span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-400 text-center font-medium leading-relaxed max-w-xs">Pindai kode QRIS di atas menggunakan GoPay, OVO, Dana, LinkAja, ShopeePay, atau Aplikasi Mobile Banking Anda.</p>
+                    </div>
+
+                    <!-- Transfer Content -->
+                    <div id="tab-content-transfer" class="hidden p-5 bg-slate-950/40 border border-white/5 rounded-2xl space-y-4">
+                        <div class="flex justify-between items-center text-xs">
+                            <div>
+                                <p class="text-[9px] text-slate-400 font-bold uppercase tracking-wider">Bank Penerima</p>
+                                <p class="font-extrabold text-white text-sm mt-1">BANK SEABANK</p>
+                            </div>
+                            <span class="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-1 rounded-xl text-[10px] font-bold">SEABANK</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-slate-900/60 p-4 rounded-xl border border-white/5">
+                            <div>
+                                <p class="text-[9px] text-slate-400 font-bold">NOMOR REKENING</p>
+                                <p class="font-mono font-bold text-white text-base tracking-widest mt-0.5">901199776394</p>
+                                <p class="text-[10px] text-slate-400 mt-1">A.N. NASARI</p>
+                            </div>
+                            <button type="button" onclick="salinRekening()" class="text-xs text-brandIndigo font-bold bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 px-4 py-2 rounded-xl transition">
+                                Salin Rekening
+                            </button>
+                        </div>
+                        <div class="bg-rose-500/10 border border-rose-500/20 rounded-2xl p-3.5 flex items-start gap-2.5 text-[11px] text-rose-300 font-medium">
+                            <i class="fas fa-exclamation-triangle mt-0.5 text-rose-400"></i>
+                            <span>Pastikan Anda mentransfer tepat sebesar <strong>Rp 100.000</strong> agar proses pencocokan otomatis di dashboard admin berjalan dengan cepat.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call To Action -->
+                <div class="pt-4">
+                    <a id="btn-wa-konfirmasi" href="#" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 hover:shadow-lg hover:shadow-emerald-500/20 text-white font-extrabold py-4 rounded-2xl transition flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-center">
+                        <i class="fab fa-whatsapp text-base"></i> Konfirmasi Pembayaran via WhatsApp
+                    </a>
+                    <p class="text-[9px] text-gray-400 text-center mt-3">Silakan simpan & kirimkan bukti transfer Anda melalui WhatsApp setelah melakukan transaksi.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL POPUP REVIEW BERKAS SEBELUM DIKIRIM -->
+    <div id="review-modal" class="hidden fixed inset-0 z-50 bg-[#070a13]/80 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card rounded-3xl max-w-xl w-full max-h-[85vh] overflow-hidden shadow-2xl flex flex-col">
+            <div class="bg-slate-900/60 border-b border-white/5 px-6 py-4 flex justify-between items-center">
+                <h3 class="font-bold text-white text-sm flex items-center gap-2">
+                    <i class="fas fa-clipboard-check text-brandPurple animate-pulse"></i> Tinjau Formulir Pendaftaran
+                </h3>
+                <button type="button" id="close-modal-btn" class="text-slate-400 hover:text-white transition"><i class="fas fa-times text-sm"></i></button>
+            </div>
+            
+            <div id="review-modal-body" class="p-6 overflow-y-auto space-y-5 text-xs divide-y divide-white/5 text-gray-300">
+                <!-- Data Dinamis dari JavaScript -->
+            </div>
+            
+            <div class="bg-slate-950/40 px-6 py-4 border-t border-white/5 flex justify-end gap-3">
+                <button type="button" id="cancel-modal-btn" class="px-5 py-2.5 text-xs font-bold text-slate-400 hover:text-white transition">Perbaiki Data</button>
+                <button type="button" id="submit-form-btn" class="px-5 py-2.5 text-xs font-bold text-white bg-sukses hover:bg-emerald-600 rounded-xl shadow-md transition flex items-center gap-2">
+                    <i class="fas fa-paper-plane"></i> Kirim & Bayar Sekarang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#0b0f19]/80 border-t border-white/5 py-6">
+        <div class="max-w-5xl mx-auto px-4 text-center text-xs text-gray-500 font-medium">
+            &copy; 2026 Sumber Hidayah Legalitas. Hak Cipta Dilindungi Undang-Undang. Terintegrasi Portal OSS RI.
+        </div>
+    </footer>
+
+    <!-- SCRIPT VANILLA JS INTEGRASI -->
+    <script>
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwsIYUxEiKVvRJCX0BRneGs52GXJIdEF11R9xK4L9Y6XPv4ztIRzG8_Wal2L-PpoOWR/exec";
+        const ADMIN_WA_PHONE = "6282249980597";
+
+        // API Wilayah Administratif Indonesia Multi-Server (CORS & Fail-Safe)
+        const PRIMARY_API = "https://www.emsifa.com/api-wilayah-indonesia/api";
+        const BACKUP_API = "https://emsifa.github.io/api-wilayah-indonesia/api";
+        let activeApiUrl = PRIMARY_API;
+        let isFallbackMode = false;
+
+        // Inisialisasi State Step
+        let step = 1;
+        const form = document.getElementById('nib-form');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const reviewBtn = document.getElementById('review-btn');
+        
+        const provEl = document.getElementById('provinsi');
+        const kotaEl = document.getElementById('kota');
+        const kecEl = document.getElementById('kecamatan');
+        const kelEl = document.getElementById('kelurahan');
+
+        // Fungsi Toast Notification Premium
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `flex items-center p-4 rounded-2xl shadow-lg border text-xs font-semibold tracking-wide transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto`;
+            
+            if (type === 'success') {
+                toast.className += ' bg-emerald-500/10 text-emerald-300 border-emerald-500/20';
+            } else if (type === 'error') {
+                toast.className += ' bg-rose-500/10 text-rose-300 border-rose-500/20';
+            } else {
+                toast.className += ' bg-indigo-500/10 text-indigo-300 border-indigo-500/20';
+            }
+
+            toast.innerHTML = `
+                <div class="mr-2.5">
+                    <i class="${type === 'success' ? 'fas fa-check-circle text-emerald-400' : type === 'error' ? 'fas fa-exclamation-circle text-rose-400' : 'fas fa-info-circle text-indigo-400'} text-base"></i>
+                </div>
+                <div>${message}</div>
+            `;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        window.addEventListener('DOMContentLoaded', loadProvinsi);
+
+        async function apiFetch(endpoint) {
+            try {
+                const res = await fetch(`${PRIMARY_API}/${endpoint}`, { method: 'GET' });
+                if (!res.ok) throw new Error("Utama Offline");
+                return await res.json();
+            } catch (err) {
+                console.warn("Mencoba beralih ke Server Cadangan karena server utama mengalami kendala...", err);
+                try {
+                    const resBackup = await fetch(`${BACKUP_API}/${endpoint}`, { method: 'GET' });
+                    if (!resBackup.ok) throw new Error("Cadangan Offline");
+                    activeApiUrl = BACKUP_API;
+                    return await resBackup.json();
+                } catch (backupErr) {
+                    throw new Error("Semua server API wilayah sedang offline.");
+                }
+            }
+        }
+
+        async function loadProvinsi() {
+            try {
+                const provinces = await apiFetch('provinces.json');
+                
+                provEl.innerHTML = '<option value="">-- Pilih Provinsi --</option>';
+                provinces.forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p.name;
+                    opt.textContent = p.name;
+                    opt.dataset.id = p.id;
+                    provEl.appendChild(opt);
+                });
+            } catch (error) {
+                console.error("Gagal terhubung dengan database wilayah nasional:", error);
+                activateManualInputMode();
+            }
+        }
+
+        function activateManualInputMode() {
+            if (isFallbackMode) return;
+            isFallbackMode = true;
+
+            document.getElementById('api-status-banner').classList.remove('hidden');
+            showToast("Koneksi wilayah lambat. Mode pengetikan alamat manual diaktifkan.", "error");
+
+            const elementsToConvert = [
+                { id: 'provinsi', placeholder: 'Tulis nama Provinsi (Contoh: Jawa Barat)' },
+                { id: 'kota', placeholder: 'Tulis nama Kota/Kabupaten (Contoh: Bandung)' },
+                { id: 'kecamatan', placeholder: 'Tulis nama Kecamatan (Contoh: Coblong)' },
+                { id: 'kelurahan', placeholder: 'Tulis nama Kelurahan (Contoh: Dago)' }
+            ];
+
+            elementsToConvert.forEach(item => {
+                const selectEl = document.getElementById(item.id);
+                if (selectEl) {
+                    const parent = selectEl.parentElement;
+                    const inputEl = document.createElement('input');
+                    inputEl.type = 'text';
+                    inputEl.id = item.id;
+                    inputEl.name = item.id;
+                    inputEl.required = true;
+                    inputEl.placeholder = item.placeholder;
+                    inputEl.className = "w-full px-4 py-3 glass-input rounded-2xl text-sm";
+                    
+                    parent.replaceChild(inputEl, selectEl);
+                }
+            });
+        }
+
+        provEl.addEventListener('change', async function() {
+            if (isFallbackMode) return;
+            clearDropdown(kotaEl, "Kota / Kabupaten");
+            clearDropdown(kecEl, "Kecamatan");
+            clearDropdown(kelEl, "Kelurahan / Desa");
+            
+            const selectedOpt = this.options[this.selectedIndex];
+            const provId = selectedOpt ? selectedOpt.dataset.id : null;
+            
+            if (provId) {
+                kotaEl.disabled = true;
+                kotaEl.innerHTML = `<option value="">-- Memuat Kota... --</option>`;
+                try {
+                    const regencies = await apiFetch(`regencies/${provId}.json`);
+                    
+                    kotaEl.innerHTML = '<option value="">-- Pilih Kota / Kabupaten --</option>';
+                    regencies.forEach(r => {
+                        const opt = document.createElement('option');
+                        opt.value = r.name;
+                        opt.textContent = r.name;
+                        opt.dataset.id = r.id;
+                        kotaEl.appendChild(opt);
+                    });
+                    kotaEl.disabled = false;
+                } catch (error) {
+                    console.error("Gagal memuat data kota:", error);
+                    activateManualInputMode();
+                }
+            }
+        });
+
+        kotaEl.addEventListener('change', async function() {
+            if (isFallbackMode) return;
+            clearDropdown(kecEl, "Kecamatan");
+            clearDropdown(kelEl, "Kelurahan / Desa");
+            
+            const selectedOpt = this.options[this.selectedIndex];
+            const kotaId = selectedOpt ? selectedOpt.dataset.id : null;
+            
+            if (kotaId) {
+                kecEl.disabled = true;
+                kecEl.innerHTML = `<option value="">-- Memuat Kecamatan... --</option>`;
+                try {
+                    const districts = await apiFetch(`districts/${kotaId}.json`);
+                    
+                    kecEl.innerHTML = '<option value="">-- Pilih Kecamatan --</option>';
+                    districts.forEach(d => {
+                        const opt = document.createElement('option');
+                        opt.value = d.name;
+                        opt.textContent = d.name;
+                        opt.dataset.id = d.id;
+                        kecEl.appendChild(opt);
+                    });
+                    kecEl.disabled = false;
+                } catch (error) {
+                    console.error("Gagal memuat data kecamatan:", error);
+                    activateManualInputMode();
+                }
+            }
+        });
+
+        kecEl.addEventListener('change', async function() {
+            if (isFallbackMode) return;
+            clearDropdown(kelEl, "Kelurahan / Desa");
+            
+            const selectedOpt = this.options[this.selectedIndex];
+            const kecId = selectedOpt ? selectedOpt.dataset.id : null;
+            
+            if (kecId) {
+                kelEl.disabled = true;
+                kelEl.innerHTML = `<option value="">-- Memuat Kelurahan... --</option>`;
+                try {
+                    const villages = await apiFetch(`villages/${kecId}.json`);
+                    
+                    kelEl.innerHTML = '<option value="">-- Pilih Kelurahan --</option>';
+                    villages.forEach(v => {
+                        const opt = document.createElement('option');
+                        opt.value = v.name;
+                        opt.textContent = v.name;
+                        opt.dataset.id = v.id;
+                        kelEl.appendChild(opt);
+                    });
+                    kelEl.disabled = false;
+                } catch (error) {
+                    console.error("Gagal memuat data kelurahan:", error);
+                    activateManualInputMode();
+                }
+            }
+        });
+
+        function clearDropdown(el, placeholderText) {
+            el.innerHTML = `<option value="">-- Pilih ${placeholderText} --</option>`;
+            el.disabled = true;
+        }
+
+        document.getElementById('nik').addEventListener('input', function(e) {
+            let val = e.target.value.replace(/\D/g, '');
+            let formatVal = '';
+            for (let i = 0; i < val.length; i++) {
+                if (i > 0 && i % 4 === 0) {
+                    formatVal += ' ';
+                }
+                formatVal += val[i];
+            }
+            e.target.value = formatVal;
+        });
+
+        function updateStepper() {
+            const lineWidth = ((step - 1) / 2) * 100;
+            document.getElementById('stepper-line').style.width = lineWidth + '%';
+
+            for (let i = 1; i <= 3; i++) {
+                const dot = document.getElementById(`step-dot-${i}`);
+                const txt = document.getElementById(`step-txt-${i}`);
+                if (i < step) {
+                    dot.className = "w-11 h-11 rounded-2xl bg-gradient-to-br from-sukses to-emerald-600 text-white flex items-center justify-center font-bold shadow-lg border border-white/5 transition-all duration-300";
+                    dot.innerHTML = `<i class="fas fa-check text-xs"></i>`;
+                    txt.className = "text-[11px] font-bold text-sukses mt-2.5 tracking-wide";
+                } else if (i === step) {
+                    dot.className = "w-11 h-11 rounded-2xl bg-gradient-to-br from-brandIndigo to-indigo-700 text-white flex items-center justify-center font-bold shadow-lg shadow-indigo-500/25 border border-white/10 transition-all duration-300";
+                    dot.innerHTML = i;
+                    txt.className = "text-[11px] font-bold text-brandIndigo mt-2.5 tracking-wide";
+                } else {
+                    dot.className = "w-11 h-11 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center font-bold border border-white/5 transition-all duration-300";
+                    dot.innerHTML = i;
+                    txt.className = "text-[11px] font-semibold text-slate-500 mt-2.5 tracking-wide";
+                }
+            }
+
+            document.getElementById('step-section-1').classList.toggle('hidden', step !== 1);
+            document.getElementById('step-section-2').classList.toggle('hidden', step !== 2);
+            document.getElementById('step-section-3').classList.toggle('hidden', step !== 3);
+
+            prevBtn.classList.toggle('hidden', step === 1);
+            if (step === 3) {
+                nextBtn.classList.add('hidden');
+                reviewBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                reviewBtn.classList.add('hidden');
+            }
+        }
+
+        function validateStep() {
+            const currentSection = document.getElementById(`step-section-${step}`);
+            const requiredFields = currentSection.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('border-error');
+                    isValid = false;
+                } else {
+                    field.classList.remove('border-error');
+                }
+            });
+
+            if (step === 1 && isValid) {
+                const nikClean = document.getElementById('nik').value.replace(/\s/g, '');
+                if (nikClean.length !== 16) {
+                    showToast('NIK wajib 16 digit angka!', 'error');
+                    document.getElementById('nik').classList.add('border-error');
+                    return false;
+                }
+
+                const bdayVal = document.getElementById('tgl_lahir').value;
+                const bday = new Date(bdayVal);
+                const ageLimitDate = new Date();
+                ageLimitDate.setFullYear(ageLimitDate.getFullYear() - 17);
+                if (bday > ageLimitDate) {
+                    showToast('Pemohon minimal harus berusia 17 tahun!', 'error');
+                    document.getElementById('tgl_lahir').classList.add('border-error');
+                    return false;
+                }
+
+                const waClean = document.getElementById('whatsapp').value.trim();
+                if (waClean.length < 10) {
+                    showToast('Nomor WhatsApp minimal 10 digit!', 'error');
+                    document.getElementById('whatsapp').classList.add('border-error');
+                    return false;
+                }
+            }
+
+            if (step === 3 && isValid) {
+                const desc = document.getElementById('deskripsi_usaha').value.trim();
+                if (desc.length < 20) {
+                    showToast('Deskripsi kegiatan usaha minimal harus memuat 20 karakter!', 'error');
+                    document.getElementById('deskripsi_usaha').classList.add('border-error');
+                    return false;
+                }
+            }
+
+            if (!isValid) {
+                showToast('Mohon lengkapi kolom wajib bertanda bintang (*) dengan benar!', 'error');
+            }
+
+            return isValid;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (validateStep()) {
+                step++;
+                updateStepper();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (step > 1) {
+                step--;
+                updateStepper();
+            }
+        });
+
+        const modal = document.getElementById('review-modal');
+        const modalBody = document.getElementById('review-modal-body');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const cancelModalBtn = document.getElementById('cancel-modal-btn');
+        const submitFormBtn = document.getElementById('submit-form-btn');
+
+        reviewBtn.addEventListener('click', () => {
+            if (validateStep()) {
+                let contentHTML = '<div class="space-y-4">';
+                
+                const groupSections = {
+                    "A. INFORMASI IDENTITAS DIRI": ["nik", "nama", "tempat_lahir", "tgl_lahir", "jenis_kelamin", "status_kawin", "whatsapp", "email"],
+                    "B. DOMISILI TEMPAT TINGGAL KTP": ["provinsi", "kota", "kecamatan", "kelurahan", "rtrw", "kodepos", "alamat_detail"],
+                    "C. INFORMASI DETAIL AKTIVITAS USAHA": ["nama_usaha", "bentuk_usaha", "status_tempat", "skala_usaha", "modal_usaha", "bidang_usaha", "deskripsi_usaha"]
+                };
+
+                for (let [sectionTitle, fields] of Object.entries(groupSections)) {
+                    contentHTML += `<div class="pt-3 first:pt-0">
+                        <h4 class="font-extrabold text-slate-400 text-[10px] tracking-wider mb-2.5 uppercase">${sectionTitle}</h4>
+                        <div class="grid grid-cols-2 gap-y-2 gap-x-4">`;
+                    
+                    fields.forEach(f => {
+                        const inputEl = document.getElementById(f);
+                        const cleanLabel = inputEl && inputEl.previousElementSibling ? inputEl.previousElementSibling.innerText.replace(' *', '') : f.toUpperCase();
+                        let displayVal = inputEl ? inputEl.value : '-';
+                        if (f === "modal_usaha" && inputEl) {
+                            displayVal = "Rp " + parseInt(displayVal).toLocaleString('id-ID');
+                        }
+                        contentHTML += `
+                            <div class="text-slate-400 font-semibold">${cleanLabel}:</div>
+                            <div class="text-white font-extrabold break-words">${displayVal}</div>
+                        `;
+                    });
+
+                    contentHTML += `</div></div>`;
+                }
+
+                contentHTML += '</div>';
+                modalBody.innerHTML = contentHTML;
+                modal.classList.remove('hidden');
+            }
+        });
+
+        closeModalBtn.addEventListener('click', () => modal.classList.add('hidden'));
+        cancelModalBtn.addEventListener('click', () => modal.classList.add('hidden'));
+
+        submitFormBtn.addEventListener('click', async () => {
+            submitFormBtn.disabled = true;
+            submitFormBtn.innerHTML = `<i class="fas fa-spinner animate-spin"></i> Mengirim Data...`;
+
+            const dateObj = new Date();
+            const dateString = dateObj.getFullYear().toString() + 
+                               (dateObj.getMonth() + 1).toString().padStart(2, '0') + 
+                               dateObj.getDate().toString().padStart(2, '0');
+            const randCode = Math.floor(1000 + Math.random() * 9000);
+            const invoiceID = `SH-NIB-${dateString}-${randCode}`;
+
+            const formData = new FormData(form);
+            const rawObject = {};
+            formData.forEach((value, key) => {
+                rawObject[key] = value;
+            });
+            
+            rawObject['invoice_id'] = invoiceID;
+            rawObject['status_pembayaran'] = 'Menunggu Konfirmasi';
+
+            try {
+                await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(rawObject)
+                });
+
+                modal.classList.add('hidden');
+                document.getElementById('stepper').classList.add('hidden');
+                document.getElementById('form-card').classList.add('hidden');
+                
+                const invView = document.getElementById('invoice-view');
+                invView.classList.remove('hidden');
+
+                document.getElementById('inv-no').innerText = invoiceID;
+                document.getElementById('inv-date').innerText = dateObj.toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'});
+
+                startTimer(24 * 60 * 60, document.getElementById('countdown-timer'));
+
+                const waMessage = `Halo Admin *Sumber Hidayah Legalitas*,\n\nSaya telah berhasil melakukan pendaftaran NIB UMKM. Berikut detail rincian pendaftaran saya:\n\n` +
+                                  `• *No. Invoice:* ${invoiceID}\n` +
+                                  `• *Nama Pemohon:* ${rawObject['nama']}\n` +
+                                  `• *Nama Usaha:* ${rawObject['nama_usaha']}\n` +
+                                  `• *Status Pembayaran:* Menunggu Konfirmasi\n\n` +
+                                  `Mohon segera divalidasi berkas pendaftaran saya agar dapat langsung diproses ke sistem OSS. Terima kasih!`;
+                
+                document.getElementById('btn-wa-konfirmasi').href = `https://api.whatsapp.com/send?phone=${ADMIN_WA_PHONE}&text=${encodeURIComponent(waMessage)}`;
+
+            } catch (error) {
+                showToast('Terjadi kendala saat menghubungkan ke database server. Silakan coba kembali!', 'error');
+                console.error(error);
+                submitFormBtn.disabled = false;
+                submitFormBtn.innerHTML = `<i class="fas fa-paper-plane"></i> Kirim & Bayar Sekarang`;
+            }
+        });
+
+        function startTimer(duration, display) {
+            let timer = duration, hours, minutes, seconds;
+            setInterval(function () {
+                hours = parseInt(timer / 3600, 10);
+                minutes = parseInt((timer % 3600) / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                hours = hours < 10 ? "0" + hours : hours;
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = hours + ":" + minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    timer = 0;
+                }
+            }, 1000);
+        }
+
+        const tabQris = document.getElementById('tab-btn-qris');
+        const tabTransfer = document.getElementById('tab-btn-transfer');
+        const contentQris = document.getElementById('tab-content-qris');
+        const contentTransfer = document.getElementById('tab-content-transfer');
+
+        tabQris.addEventListener('click', () => {
+            tabQris.className = "flex-1 py-3 text-center border-b-2 border-brandIndigo text-brandIndigo focus:outline-none transition-all duration-200";
+            tabTransfer.className = "flex-1 py-3 text-center border-b-2 border-transparent text-slate-500 focus:outline-none transition-all duration-200";
+            contentQris.classList.remove('hidden');
+            contentTransfer.classList.add('hidden');
+        });
+
+        tabTransfer.addEventListener('click', () => {
+            tabTransfer.className = "flex-1 py-3 text-center border-b-2 border-brandIndigo text-brandIndigo focus:outline-none transition-all duration-200";
+            tabQris.className = "flex-1 py-3 text-center border-b-2 border-transparent text-slate-500 focus:outline-none transition-all duration-200";
+            contentTransfer.classList.remove('hidden');
+            contentQris.classList.add('hidden');
+        });
+
+        function salinRekening() {
+            const inputTemp = document.createElement("input");
+            inputTemp.value = "8720491022";
+            document.body.appendChild(inputTemp);
+            inputTemp.select();
+            document.execCommand('copy');
+            document.body.removeChild(inputTemp);
+            showToast("Nomor rekening SEABANK berhasil disalin ke clipboard!", "success");
+        }
+    </script>
+</body>
+</html>
